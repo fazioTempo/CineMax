@@ -30,7 +30,7 @@ public abstract class Utente {
     protected int id;
     protected String type; // proiezionista, bigliettaio, cliente
 
-    public Utente(int id, String username, String password, String type) {
+    public Utente(String id, String username, String password, String type) {
         this.id = id;
         this.username = username;
         this.password = password;

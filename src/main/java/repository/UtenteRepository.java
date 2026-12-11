@@ -22,7 +22,7 @@ public class UtenteRepository {
         this.objectMapper = new ObjectMapper();
     }
 
-    public LinkedList<Utente> getUtenti() {
+    public LinkedList<Utente> getUtenteList() {
         return utenti;
     }
 

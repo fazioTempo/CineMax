@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Cliente extends Utente {
 
-    public Cliente(int id, String username, String password) {
+    public Cliente(String id, String username, String password) {
         super(id, username, password, "cliente");
     }
 
