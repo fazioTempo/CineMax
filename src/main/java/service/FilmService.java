@@ -58,7 +58,7 @@ public class FilmService {
     }
 
     private List<Film> films() {
-        List<Film> elenco = filmRepository.getFilms();
+        List<Film> elenco = filmRepository.getFilmList();
         return elenco == null ? List.of() : elenco;
     }
 

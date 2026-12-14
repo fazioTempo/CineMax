@@ -37,7 +37,7 @@ public class PrenotazioneService {
     }
 
     private List<Prenotazione> prenotazioni() {
-        List<Prenotazione> elenco = prenotazioneRepository.getPrenotazioni();
+        List<Prenotazione> elenco = prenotazioneRepository.getPrenotazioniList();
         return elenco == null ? List.of() : elenco;
     }
 }

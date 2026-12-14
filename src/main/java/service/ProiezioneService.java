@@ -62,8 +62,8 @@ public class ProiezioneService {
     }
 
     public Film visualizzaFilm(int idFilm) {
-        if (filmRepository == null || filmRepository.getFilms() == null) return null;
-        return filmRepository.getFilms().stream().filter(f -> f.getId() == idFilm).findFirst().orElse(null);
+        if (filmRepository == null || filmRepository.getFilmList() == null) return null;
+        return filmRepository.getFilmList().stream().filter(f -> f.getId() == idFilm).findFirst().orElse(null);
     }
 
     /**
@@ -80,8 +80,8 @@ public class ProiezioneService {
 
         String titoloFiltro = normalizza(titolo);
         String genereFiltro = normalizza(genere);
-        List<Film> films = filmRepository == null || filmRepository.getFilms() == null
-                ? List.of() : filmRepository.getFilms();
+        List<Film> films = filmRepository == null || filmRepository.getFilmList() == null
+                ? List.of() : filmRepository.getFilmList();
 
         return proiezioni().stream().filter(p -> {
                     if (p.getDataOra() == null
@@ -107,7 +107,7 @@ public class ProiezioneService {
     }
 
     private List<Proiezione> proiezioni() {
-        List<Proiezione> elenco = proiezioneRepository.getProiezioni();
+        List<Proiezione> elenco = proiezioneRepository.getProiezioniList();
         return elenco == null ? List.of() : elenco;
     }
 

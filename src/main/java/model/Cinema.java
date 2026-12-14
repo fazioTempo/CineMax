@@ -25,10 +25,10 @@ public class Cinema {
         ProiezioneRepository proiezioneR1 = new ProiezioneRepository("assets/proiezioni.json");
         UtenteRepository utenteR1 = new UtenteRepository("assets/utenti.json");
 
-        this.films = filmR1.getFilms();
-        this.prenotazioni = prenotazioneR1.getPrenotazioni();
-        this.proiezioni = proiezioneR1.getProiezioni();
-        this.utenti = utenteR1.getUtenti();
+        this.films = filmR1.getFilmList();
+        this.prenotazioni = prenotazioneR1.getPrenotazioniList();
+        this.proiezioni = proiezioneR1.getProiezioniList();
+        this.utenti = utenteR1.getUtentiList();
 
 
     }
