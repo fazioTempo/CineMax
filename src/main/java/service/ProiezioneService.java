@@ -61,6 +61,23 @@ public class ProiezioneService {
         return proiezioni().stream().filter(p -> p.getId() == id).findFirst().orElse(null);
     }
 
+    /** Crea e salva una proiezione assegnandole un nuovo ID. */
+    public Proiezione creaProiezione(int idFilm, LocalDateTime dataOra,
+                                     int etaMinima, double prezzoBiglietto) {
+        int nuovoId = proiezioni().stream()
+                .mapToInt(Proiezione::getId)
+                .max()
+                .orElse(0) + 1;
+
+        Proiezione proiezione = new Proiezione(nuovoId, idFilm, dataOra, etaMinima, prezzoBiglietto);
+        proiezioneRepository.add(proiezione);
+        return proiezione;
+    }
+
+    public void rimuoviProiezione(int id) {
+        proiezioneRepository.remove(id);
+    }
+
     public Film visualizzaFilm(int idFilm) {
         if (filmRepository == null || filmRepository.getFilmList() == null) return null;
         return filmRepository.getFilmList().stream().filter(f -> f.getId() == idFilm).findFirst().orElse(null);

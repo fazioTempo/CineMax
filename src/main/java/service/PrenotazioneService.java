@@ -36,6 +36,22 @@ public class PrenotazioneService {
         return cercaPrenotazioni(null, idProiezione);
     }
 
+    /** Crea e salva una prenotazione assegnandole un nuovo ID. */
+    public Prenotazione creaPrenotazione(int idCliente, int idProiezione, List<Integer> posti) {
+        int nuovoId = prenotazioni().stream()
+                .mapToInt(Prenotazione::getId)
+                .max()
+                .orElse(0) + 1;
+
+        Prenotazione prenotazione = new Prenotazione(nuovoId, idCliente, idProiezione, posti);
+        prenotazioneRepository.add(prenotazione);
+        return prenotazione;
+    }
+
+    public void rimuoviPrenotazione(int id) {
+        prenotazioneRepository.remove(id);
+    }
+
     private List<Prenotazione> prenotazioni() {
         List<Prenotazione> elenco = prenotazioneRepository.getPrenotazioniList();
         return elenco == null ? List.of() : elenco;
