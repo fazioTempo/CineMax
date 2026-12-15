@@ -1,7 +1,7 @@
 package model;
 
 public class Film {
-    private String id;
+    private int id;
     private String titolo_film;
     private String genere;
     private String regista;
@@ -10,7 +10,7 @@ public class Film {
 
     private String descrizione;
 
-    public Film(String id, String titolo,String genere, String regista, int anno,  int durata) {
+    public Film(int id, String titolo,String genere, String regista, int anno,  int durata) {
         this.id = id;
         this.titolo_film = titolo;
         this.genere = genere;

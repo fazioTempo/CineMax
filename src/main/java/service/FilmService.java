@@ -2,12 +2,13 @@ package service;
 
 import model.Film;
 import repository.FilmRepository;
+import service.interfaces.FilmServiceInterface;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-public class FilmService {
+public class FilmService implements FilmServiceInterface {
 
     private final FilmRepository filmRepository;
 
@@ -17,6 +18,22 @@ public class FilmService {
 
     public Film visualizzaFilm(int id) {
         return films().stream().filter(film -> film.getId() == id).findFirst().orElse(null);
+    }
+
+    /** Crea e salva un film assegnandogli un nuovo ID. */
+    public Film aggiungiFilm(String titolo, String genere, String regista, int anno, int durataMinuti) {
+        int nuovoId = films().stream()
+                .mapToInt(Film::getId)
+                .max()
+                .orElse(0) + 1;
+
+        Film film = new Film(nuovoId, titolo, genere, regista, anno, durataMinuti);
+        filmRepository.add(film);
+        return film;
+    }
+
+    public void rimuoviFilm(int id) {
+        filmRepository.remove(id);
     }
 
     public List<Film> cercaFilm(int id) {
