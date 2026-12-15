@@ -2,11 +2,12 @@ package service;
 
 import model.Prenotazione;
 import repository.PrenotazioneRepository;
+import service.interfaces.PrenotazioneServiceInterface;
 
 import java.util.List;
 import java.util.Objects;
 
-public class PrenotazioneService {
+public class PrenotazioneService implements PrenotazioneServiceInterface {
 
     private final PrenotazioneRepository prenotazioneRepository;
 

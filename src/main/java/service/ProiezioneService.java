@@ -4,6 +4,7 @@ import model.Film;
 import model.Proiezione;
 import repository.FilmRepository;
 import repository.ProiezioneRepository;
+import service.interfaces.ProiezioneServiceInterface;
 
 import java.time.LocalDateTime;
 import java.util.Comparator;
@@ -12,7 +13,7 @@ import java.util.Locale;
 import java.util.Objects;
 
 /** Operazioni di ricerca sul catalogo delle proiezioni caricato dai repository. */
-public class ProiezioneService {
+public class ProiezioneService implements ProiezioneServiceInterface {
 
     private final ProiezioneRepository proiezioneRepository;
     private final FilmRepository filmRepository;
