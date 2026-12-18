@@ -1,6 +1,6 @@
 [
   {
-    "id" :"0",
+    "id" : 0,
 
     "nome":"jhomnny",
     "cognome":  "pippo",
@@ -11,7 +11,7 @@
     "ruolo": "bigliettaio"
   },
   {
-    "id" : "1",
+    "id" : 1,
     "nome":"jhomnny",
     "cognome":  "pippo",
     "username": "",
@@ -21,7 +21,7 @@
     "ruolo": "bigliettaio"
   },
   {
-    "id" : "2",
+    "id" : 2,
     "nome":"jhomnny",
     "cognome":  "pippo",
     "username": "",
@@ -31,7 +31,7 @@
     "ruolo": "bigliettaio"
   },
   {
-    "id" : "3",
+    "id" : 3,
     "nome":"jhomnny",
     "cognome":  "pippo",
     "username": "",
@@ -41,7 +41,7 @@
     "ruolo": "bigliettaio"
   },
   {
-    "id" : "4",
+    "id" : 4,
     "nome":"jhomnny",
     "cognome":  "pippo",
     "username": "",
@@ -51,7 +51,7 @@
     "ruolo": "bigliettaio"
   },
   {
-    "id" : "4",
+    "id" : 5,
     "nome":"",
     "cognome":  "",
     "username": "",
@@ -61,7 +61,7 @@
     "ruolo": "proiezionista"
   },
   {
-    "id" : "4",
+    "id" : 6,
     "nome":"",
     "cognome":  "",
     "username": "",
