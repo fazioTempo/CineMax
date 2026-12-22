@@ -4,9 +4,7 @@ import java.util.List;
 
 public class Cliente extends Utente {
 
-    public Cliente(String id, String username, String password) {
-        super(id, username, password, "cliente");
-    }
+    public Cliente() { super(); }
 
     public List<Proiezione> cercaProiezioni(Object filtro) {
         return List.of();

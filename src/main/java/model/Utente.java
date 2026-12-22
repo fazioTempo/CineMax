@@ -21,16 +21,17 @@ public abstract class Utente {
     protected String username;
     protected String password;
 
-    @JsonProperty("data_di_nascita")
     protected String dataDiNascita;
 
-    @JsonProperty("luogo_del_domicilio")
+    @JsonProperty("domicilio")
     protected String luogoDelDomicilio;
 
     protected int id;
     protected String type; // proiezionista, bigliettaio, cliente
 
-    public Utente(String id, String username, String password, String type) {
+    public Utente(){};
+
+    public Utente(int id, String username, String password, String type) {
         this.id = id;
         this.username = username;
         this.password = password;
@@ -58,6 +59,21 @@ public abstract class Utente {
         return username;
     }
 
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getCognome() {
+        return cognome;
+    }
+
+    public void setCognome(String cognome) {
+        this.cognome = cognome;
+    }
 // METODI SET
     public void setId(int id) {
         this.id = id;
@@ -74,4 +90,33 @@ public abstract class Utente {
     public void setPassword(String password) {
         this.password = password;
     }
+
+    public String getPassword() {
+        return password;
+    }
+
+
+    public String getDataDiNascita() {
+        return dataDiNascita;
+    }
+
+    public void setDataDiNascita(String dataDiNascita) {
+        this.dataDiNascita = dataDiNascita;
+    }
+
+    public String getLuogoDelDomicilio() {
+        return luogoDelDomicilio;
+    }
+    public void setLuogoDelDomicilio(String luogoDelDomicilio) {
+        this.luogoDelDomicilio = luogoDelDomicilio;
+    }
+
+    // METODI ToString
+    @Override
+    public String toString() {
+        return "Utente{" +
+                "id=" + id +
+                "Tipo=" + type + "Username=" + username + '}';
+    }
+
 }

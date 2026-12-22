@@ -111,7 +111,7 @@ public class ProiezioneService implements ProiezioneServiceInterface {
                     }
                     if (titoloFiltro.isEmpty() && genereFiltro.isEmpty()) return true;
                     return films.stream().filter(f -> f.getId() == p.getIdFilm()).anyMatch(f ->
-                            (titoloFiltro.isEmpty() || normalizza(f.getTitolo_film()).contains(titoloFiltro))
+                            (titoloFiltro.isEmpty() || normalizza(f.getTitolo()).contains(titoloFiltro))
                                     && (genereFiltro.isEmpty() || normalizza(f.getGenere()).contains(genereFiltro)));
                 })
                 .sorted(Comparator.comparing(Proiezione::getDataOra))

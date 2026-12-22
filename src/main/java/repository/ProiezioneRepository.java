@@ -2,6 +2,7 @@ package repository;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import model.Film;
 import model.Prenotazione;
 import model.Proiezione;
@@ -16,49 +17,67 @@ public class ProiezioneRepository implements repositoryInterface {
     //ATTRIBUTI
     private LinkedList<Proiezione> proiezioniList;
     private String path;
-
-    //COSTRUTTORE
-    public ProiezioneRepository(String path)
-    {
+    private ObjectMapper objMapper;
+    private File f1;
+    // COSTRUTTORE
+    public ProiezioneRepository(String path) {
         this.path = path;
+        this.objMapper = new ObjectMapper(); // <--- Ora usa l'attributo della classe!
+        this.objMapper.findAndRegisterModules();
+        this.objMapper.enable(SerializationFeature.INDENT_OUTPUT);
+        this.f1 = new File(path);
+        System.out.println("Sto cercando il file qui: " + f1.getAbsolutePath());
+        System.out.println("Il file esiste? " + f1.exists());
+
+        // Carica subito i film dal file all'avvio del repository
+        try {
+            this.proiezioniList = deserialize();
+        } catch (IOException e) {
+            System.err.println("Impossibile leggere il file JSON, inizializzo lista vuota.");
+            e.printStackTrace();
+            this.proiezioniList = new LinkedList<>();
+        }
     }
 
-    //METODI GET
+    // METODI GET
     public LinkedList<Proiezione> getProiezioniList() {
         return proiezioniList;
     }
 
-    //METODI REPOSITORY
+    // METODI REPOSITORY
     @Override
-    public LinkedList<Proiezione> deserialize(String src) throws IOException {
-        LinkedList<Proiezione> tmpLst = new LinkedList<>();
-        ObjectMapper objMapper = new ObjectMapper();
-        File f1 = new File(path);
-
-        //legge json data dal file e mappa nella classe film
-        tmpLst = objMapper.readValue(f1, new TypeReference<LinkedList<Proiezione>>() {
-        });
-        return tmpLst;
+    public LinkedList<Proiezione> deserialize() throws IOException {
+        // Se il file non esiste o è completamente vuoto (0 byte), restituisce lista vuota senza crashare
+        if (!f1.exists() || f1.length() == 0) {
+            return new LinkedList<>();
+        }
+        return objMapper.readValue(f1, new TypeReference<LinkedList<Proiezione>>() {});
     }
 
     @Override
-    public void update(String path) {
-        // serialize l'oggetto e salvarlo su file
+    public void update() throws IOException {
+        objMapper.writeValue(f1, proiezioniList);
     }
 
-    //METODI ADD REMOVE
+    // METODI ADD REMOVE
     public void add(Proiezione proiezione) {
         proiezioniList.add(proiezione);
-        update(path);
+        try {
+            update();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void remove(int id) {
-        for (Proiezione proiezione : proiezioniList) {
-            if (proiezione.getId() == id) {
-                proiezioniList.remove(proiezione);
-                break;
+        // removeIf è più pulito e sicuro del ciclo for per rimuovere elementi
+        boolean rimosso = proiezioniList.removeIf(proiezione -> proiezione.getId() == id);
+        if (rimosso) {
+            try {
+                update();
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
-        update(path);
     }
 }

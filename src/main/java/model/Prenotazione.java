@@ -8,6 +8,7 @@ public class Prenotazione {
     private int idProiezione;
     private List<Integer> posti;
 
+    public Prenotazione(){};
     public Prenotazione(int id, int idCliente, int idProiezione, List<Integer> posti) {
         this.id = id;
         this.idCliente = idCliente;
@@ -45,5 +46,12 @@ public class Prenotazione {
 
     public void setPosti(List<Integer> posti) {
         this.posti = posti;
+    }
+
+    @Override
+    public String toString() {
+        return "Prenotazione{" +
+                "id=" + id +
+                "Cliente=" + idCliente + "Proiezione=" + idProiezione + "posti=" + posti + '}';
     }
 }

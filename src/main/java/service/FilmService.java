@@ -57,12 +57,12 @@ public class FilmService implements FilmServiceInterface {
         String registaFiltro = normalizza(regista);
         return films().stream().filter(film ->
                         (id == null || film.getId() == id)
-                                && (titoloFiltro.isEmpty() || normalizza(film.getTitolo_film()).contains(titoloFiltro))
+                                && (titoloFiltro.isEmpty() || normalizza(film.getTitolo()).contains(titoloFiltro))
                                 && (genereFiltro.isEmpty() || normalizza(film.getGenere()).contains(genereFiltro))
                                 && (registaFiltro.isEmpty() || normalizza(film.getRegista()).contains(registaFiltro))
                                 && (anno == null || film.getAnno() == anno)
-                                && (durataMinima == null || film.getDurata_minuti() >= durataMinima)
-                                && (durataMassima == null || film.getDurata_minuti() <= durataMassima))
+                                && (durataMinima == null || film.getDurata() >= durataMinima)
+                                && (durataMassima == null || film.getDurata() <= durataMassima))
                 .toList();
     }
 
