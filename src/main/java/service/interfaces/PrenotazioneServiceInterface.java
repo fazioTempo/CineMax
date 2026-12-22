@@ -11,4 +11,5 @@ public interface PrenotazioneServiceInterface {
     List<Prenotazione> cercaPrenotazioniPerProiezione(int idProiezione);
     Prenotazione creaPrenotazione(int idCliente, int idProiezione, List<Integer> posti);
     void rimuoviPrenotazione(int id);
+    public List<Prenotazione> getPrenotazioni();
 }

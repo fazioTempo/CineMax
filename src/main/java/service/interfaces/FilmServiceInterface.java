@@ -16,4 +16,5 @@ public interface FilmServiceInterface {
                          Integer anno, Integer durataMinima, Integer durataMassima);
     List<Film> cercaFilmPerTitolo(String titolo);
     List<Film> cercaFilmPerGenere(String genere);
+    List<Film> getFilms();
 }

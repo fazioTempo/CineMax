@@ -31,7 +31,7 @@ public class ProiezioneService implements ProiezioneServiceInterface {
 
     /** Cerca tutte le proiezioni di un film, ordinate per data e ora. */
     public List<Proiezione> cercaProiezioniPerFilm(int idFilm) {
-        return proiezioni().stream()
+        return getProiezioni().stream()
                 .filter(p -> p.getIdFilm() == idFilm)
                 .sorted(Comparator.comparing(Proiezione::getDataOra,
                         Comparator.nullsLast(Comparator.naturalOrder())))
@@ -46,7 +46,7 @@ public class ProiezioneService implements ProiezioneServiceInterface {
     /** Cerca le proiezioni nell'intervallo indicato, con estremi inclusivi. */
     public List<Proiezione> cercaProiezioniPerIntervallo(LocalDateTime da, LocalDateTime a) {
         if (da == null || a == null || da.isAfter(a)) return List.of();
-        return proiezioni().stream()
+        return getProiezioni().stream()
                 .filter(p -> p.getDataOra() != null && !p.getDataOra().isBefore(da)
                         && !p.getDataOra().isAfter(a))
                 .sorted(Comparator.comparing(Proiezione::getDataOra))
@@ -59,13 +59,13 @@ public class ProiezioneService implements ProiezioneServiceInterface {
 
     /** Restituisce le proiezioni con l'ID richiesto, oppure null se non esistono. */
     public Proiezione visualizzaProiezione(int id) {
-        return proiezioni().stream().filter(p -> p.getId() == id).findFirst().orElse(null);
+        return getProiezioni().stream().filter(p -> p.getId() == id).findFirst().orElse(null);
     }
 
     /** Crea e salva una proiezione assegnandole un nuovo ID. */
     public Proiezione creaProiezione(int idFilm, LocalDateTime dataOra,
                                      int etaMinima, double prezzoBiglietto) {
-        int nuovoId = proiezioni().stream()
+        int nuovoId = getProiezioni().stream()
                 .mapToInt(Proiezione::getId)
                 .max()
                 .orElse(0) + 1;
@@ -101,7 +101,7 @@ public class ProiezioneService implements ProiezioneServiceInterface {
         List<Film> films = filmRepository == null || filmRepository.getFilms() == null
                 ? List.of() : filmRepository.getFilms();
 
-        return proiezioni().stream().filter(p -> {
+        return getProiezioni().stream().filter(p -> {
                     if (p.getDataOra() == null
                             || (da != null && p.getDataOra().isBefore(da))
                             || (a != null && p.getDataOra().isAfter(a))
@@ -124,8 +124,8 @@ public class ProiezioneService implements ProiezioneServiceInterface {
         return cercaProiezioni(titolo, genere, da, a, prezzoMin, prezzoMax);
     }
 
-    private List<Proiezione> proiezioni() {
-        List<Proiezione> elenco = proiezioneRepository.getProiezioniList();
+    public List<Proiezione> getProiezioni() {
+        List<Proiezione> elenco = proiezioneRepository.getProiezioni();
         return elenco == null ? List.of() : elenco;
     }
 

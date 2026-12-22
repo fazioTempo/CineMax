@@ -74,7 +74,7 @@ public class FilmService implements FilmServiceInterface {
         return cercaFilm(null, genere, null, null, null, null);
     }
 
-    private List<Film> getFilms() {
+    public List<Film> getFilms() {
         List<Film> elenco = filmRepository.getFilms();
         return elenco == null ? List.of() : elenco;
     }

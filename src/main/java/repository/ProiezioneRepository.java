@@ -11,11 +11,12 @@ import inteface.repositoryInterface;
 import java.io.File;
 import java.io.IOException;
 import java.util.LinkedList;
+import java.util.List;
 
 public class ProiezioneRepository implements repositoryInterface {
 
     //ATTRIBUTI
-    private LinkedList<Proiezione> proiezioniList;
+    private List<Proiezione> proiezioniList;
     private String path;
     private ObjectMapper objMapper;
     private File f1;
@@ -40,18 +41,18 @@ public class ProiezioneRepository implements repositoryInterface {
     }
 
     // METODI GET
-    public LinkedList<Proiezione> getProiezioniList() {
+    public List<Proiezione> getProiezioni() {
         return proiezioniList;
     }
 
     // METODI REPOSITORY
     @Override
-    public LinkedList<Proiezione> deserialize() throws IOException {
-        // Se il file non esiste o è completamente vuoto (0 byte), restituisce lista vuota senza crashare
+    public List<Proiezione> deserialize() throws IOException {
         if (!f1.exists() || f1.length() == 0) {
+            // 3. Istanzia la classe concreta LinkedList (o ArrayList), non l'interfaccia List!
             return new LinkedList<>();
         }
-        return objMapper.readValue(f1, new TypeReference<LinkedList<Proiezione>>() {});
+        return objMapper.readValue(f1, new TypeReference<List<Proiezione>>() {});
     }
 
     @Override
@@ -59,7 +60,6 @@ public class ProiezioneRepository implements repositoryInterface {
         objMapper.writeValue(f1, proiezioniList);
     }
 
-    // METODI ADD REMOVE
     public void add(Proiezione proiezione) {
         proiezioniList.add(proiezione);
         try {
@@ -70,7 +70,6 @@ public class ProiezioneRepository implements repositoryInterface {
     }
 
     public void remove(int id) {
-        // removeIf è più pulito e sicuro del ciclo for per rimuovere elementi
         boolean rimosso = proiezioniList.removeIf(proiezione -> proiezione.getId() == id);
         if (rimosso) {
             try {

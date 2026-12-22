@@ -9,26 +9,26 @@ import model.Film;
 import java.io.File;
 import java.io.IOException;
 import java.util.LinkedList;
+import java.util.List;
 
 public class FilmRepository implements repositoryInterface {
 
-    // ATTRIBUTI
-    private LinkedList<Film> filmList;
+    // 1. Usa l'interfaccia List come tipo dell'attributo
+    private List<Film> filmList;
     private String path;
     private ObjectMapper objMapper;
     private File f1;
 
-    // COSTRUTTORE
     public FilmRepository(String path) {
         this.path = path;
-        this.objMapper = new ObjectMapper(); // <--- Ora usa l'attributo della classe!
+        this.objMapper = new ObjectMapper();
         this.objMapper.enable(SerializationFeature.INDENT_OUTPUT);
         this.f1 = new File(path);
         System.out.println("Sto cercando il file qui: " + f1.getAbsolutePath());
         System.out.println("Il file esiste? " + f1.exists());
 
-        // Carica subito i film dal file all'avvio del repository
         try {
+            // Ora funziona perché entrambi sono List<Film>
             this.filmList = deserialize();
         } catch (IOException e) {
             System.err.println("Impossibile leggere il file JSON, inizializzo lista vuota.");
@@ -36,20 +36,17 @@ public class FilmRepository implements repositoryInterface {
             this.filmList = new LinkedList<>();
         }
     }
-
-    // METODI GET
-    public LinkedList<Film> getFilms() {
+    public List<Film> getFilms() {
         return filmList;
     }
 
-    // METODI REPOSITORY
     @Override
-    public LinkedList<Film> deserialize() throws IOException {
-        // Se il file non esiste o è completamente vuoto (0 byte), restituisce lista vuota senza crashare
+    public List<Film> deserialize() throws IOException {
         if (!f1.exists() || f1.length() == 0) {
+            // 3. Istanzia la classe concreta LinkedList (o ArrayList), non l'interfaccia List!
             return new LinkedList<>();
         }
-        return objMapper.readValue(f1, new TypeReference<LinkedList<Film>>() {});
+        return objMapper.readValue(f1, new TypeReference<List<Film>>() {});
     }
 
     @Override
@@ -57,7 +54,6 @@ public class FilmRepository implements repositoryInterface {
         objMapper.writeValue(f1, filmList);
     }
 
-    // METODI ADD REMOVE
     public void add(Film film) {
         filmList.add(film);
         try {
@@ -68,7 +64,6 @@ public class FilmRepository implements repositoryInterface {
     }
 
     public void remove(int id) {
-        // removeIf è più pulito e sicuro del ciclo for per rimuovere elementi
         boolean rimosso = filmList.removeIf(film -> film.getId() == id);
         if (rimosso) {
             try {
@@ -79,7 +74,3 @@ public class FilmRepository implements repositoryInterface {
         }
     }
 }
-
-
-
-

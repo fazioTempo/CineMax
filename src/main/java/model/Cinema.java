@@ -6,17 +6,18 @@ import repository.ProiezioneRepository;
 import repository.UtenteRepository;
 
 import java.util.LinkedList;
+import java.util.List;
 
 public class Cinema {
     //ATTRIBUTI
     private String nome;
     private int numPosti;
-    private LinkedList<Film> films;
-    private LinkedList<Prenotazione> prenotazioni;
-    private LinkedList<Proiezione> proiezioni;
-    private LinkedList<Utente> utenti;
+    private List<Film> films;
+    private List<Prenotazione> prenotazioni;
+    private List<Proiezione> proiezioni;
+    private List<Utente> utenti;
     //METODI
-    public Cinema(String nome, int numPosti ,LinkedList<Film> films, LinkedList<Prenotazione> prenotazioni, LinkedList<Proiezione> proiezioni, LinkedList<Utente> utenti)
+    public Cinema(String nome, int numPosti ,List<Film> films, List<Prenotazione> prenotazioni, List<Proiezione> proiezioni, List<Utente> utenti)
     {
         this.nome=nome;
         this.numPosti=numPosti;

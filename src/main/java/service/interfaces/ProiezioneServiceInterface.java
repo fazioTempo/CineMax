@@ -21,4 +21,5 @@ public interface ProiezioneServiceInterface {
     List<Proiezione> cercaProiezione(String titolo, String genere,
                                      LocalDateTime da, LocalDateTime a,
                                      Double prezzoMin, Double prezzoMax);
+    public List<Proiezione> getProiezioni();
 }

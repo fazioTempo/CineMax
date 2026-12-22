@@ -16,14 +16,14 @@ public class PrenotazioneService implements PrenotazioneServiceInterface {
     }
 
     public Prenotazione visualizzaPrenotazione(int id) {
-        return prenotazioni().stream()
+        return getPrenotazioni().stream()
                 .filter(prenotazione -> prenotazione.getId() == id)
                 .findFirst().orElse(null);
     }
 
     /** Filtri combinabili; i parametri null vengono ignorati. */
     public List<Prenotazione> cercaPrenotazioni(Integer idCliente, Integer idProiezione) {
-        return prenotazioni().stream()
+        return getPrenotazioni().stream()
                 .filter(prenotazione -> idCliente == null || prenotazione.getIdCliente() == idCliente)
                 .filter(prenotazione -> idProiezione == null || prenotazione.getIdProiezione() == idProiezione)
                 .toList();
@@ -39,7 +39,7 @@ public class PrenotazioneService implements PrenotazioneServiceInterface {
 
     /** Crea e salva una prenotazione assegnandole un nuovo ID. */
     public Prenotazione creaPrenotazione(int idCliente, int idProiezione, List<Integer> posti) {
-        int nuovoId = prenotazioni().stream()
+        int nuovoId = getPrenotazioni().stream()
                 .mapToInt(Prenotazione::getId)
                 .max()
                 .orElse(0) + 1;
@@ -53,8 +53,8 @@ public class PrenotazioneService implements PrenotazioneServiceInterface {
         prenotazioneRepository.remove(id);
     }
 
-    private List<Prenotazione> prenotazioni() {
-        List<Prenotazione> elenco = prenotazioneRepository.getPrenotazioniList();
+    public List<Prenotazione> getPrenotazioni() {
+        List<Prenotazione> elenco = prenotazioneRepository.getPrenotazioni();
         return elenco == null ? List.of() : elenco;
     }
 }

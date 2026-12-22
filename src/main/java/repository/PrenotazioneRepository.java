@@ -10,11 +10,12 @@ import inteface.repositoryInterface;
 import java.io.File;
 import java.io.IOException;
 import java.util.LinkedList;
+import java.util.List;
 
 public class PrenotazioneRepository implements repositoryInterface {
 
     //ATTRIBUTI
-    private LinkedList<Prenotazione> prenotazioniList;
+    private List<Prenotazione> prenotazioniList;
     private String path;
     private ObjectMapper objMapper;
     private File f1;
@@ -39,18 +40,19 @@ public class PrenotazioneRepository implements repositoryInterface {
     }
 
     // METODI GET
-    public LinkedList<Prenotazione> getPrenotazioniList() {
+    public List<Prenotazione> getPrenotazioni() {
         return prenotazioniList;
     }
 
     // METODI REPOSITORY
+
     @Override
-    public LinkedList<Prenotazione> deserialize() throws IOException {
-        // Se il file non esiste o è completamente vuoto (0 byte), restituisce lista vuota senza crashare
+    public List<Prenotazione> deserialize() throws IOException {
         if (!f1.exists() || f1.length() == 0) {
+            // 3. Istanzia la classe concreta LinkedList (o ArrayList), non l'interfaccia List!
             return new LinkedList<>();
         }
-        return objMapper.readValue(f1, new TypeReference<LinkedList<Prenotazione>>() {});
+        return objMapper.readValue(f1, new TypeReference<List<Prenotazione>>() {});
     }
 
     @Override
@@ -58,7 +60,6 @@ public class PrenotazioneRepository implements repositoryInterface {
         objMapper.writeValue(f1, prenotazioniList);
     }
 
-    // METODI ADD REMOVE
     public void add(Prenotazione prenotazione) {
         prenotazioniList.add(prenotazione);
         try {

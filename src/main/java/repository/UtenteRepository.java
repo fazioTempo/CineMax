@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import model.Film;
 import model.Prenotazione;
 import inteface.repositoryInterface;
+import model.Proiezione;
 import model.Utente;
 
 import java.io.File;
@@ -17,7 +18,7 @@ import java.util.List;
 public class UtenteRepository implements repositoryInterface {
 
     //ATTRIBUTI
-    private LinkedList<Utente> utentiList;
+    private List<Utente> utentiList;
     private String path;
     private ObjectMapper objMapper;
     private File f1;
@@ -42,18 +43,18 @@ public class UtenteRepository implements repositoryInterface {
     }
 
     // METODI GET
-    public LinkedList<Utente> getUtentiList() {
+    public List<Utente> getUtenti() {
         return utentiList;
     }
 
     // METODI REPOSITORY
     @Override
-    public LinkedList<Utente> deserialize() throws IOException {
-        // Se il file non esiste o è completamente vuoto (0 byte), restituisce lista vuota senza crashare
+    public List<Utente> deserialize() throws IOException {
         if (!f1.exists() || f1.length() == 0) {
+            // 3. Istanzia la classe concreta LinkedList (o ArrayList), non l'interfaccia List!
             return new LinkedList<>();
         }
-        return objMapper.readValue(f1, new TypeReference<LinkedList<Utente>>() {});
+        return objMapper.readValue(f1, new TypeReference<List<Utente>>() {});
     }
 
     @Override
@@ -61,7 +62,6 @@ public class UtenteRepository implements repositoryInterface {
         objMapper.writeValue(f1, utentiList);
     }
 
-    // METODI ADD REMOVE
     public void add(Utente utente) {
         utentiList.add(utente);
         try {
@@ -72,7 +72,6 @@ public class UtenteRepository implements repositoryInterface {
     }
 
     public void remove(int id) {
-        // removeIf è più pulito e sicuro del ciclo for per rimuovere elementi
         boolean rimosso = utentiList.removeIf(utente -> utente.getId() == id);
         if (rimosso) {
             try {
