@@ -12,17 +12,17 @@ public class FilmService implements FilmServiceInterface {
 
     private final FilmRepository filmRepository;
 
-    public FilmService(FilmRepository filmRepository) {
-        this.filmRepository = Objects.requireNonNull(filmRepository);
+    public FilmService(String repositoryPath) {
+        this.filmRepository = new FilmRepository(Objects.requireNonNull(repositoryPath));
     }
 
     public Film visualizzaFilm(int id) {
-        return films().stream().filter(film -> film.getId() == id).findFirst().orElse(null);
+        return getFilms().stream().filter(film -> film.getId() == id).findFirst().orElse(null);
     }
 
     /** Crea e salva un film assegnandogli un nuovo ID. */
     public Film aggiungiFilm(String titolo, String genere, String regista, int anno, int durataMinuti) {
-        int nuovoId = films().stream()
+        int nuovoId = getFilms().stream()
                 .mapToInt(Film::getId)
                 .max()
                 .orElse(0) + 1;
@@ -55,7 +55,7 @@ public class FilmService implements FilmServiceInterface {
         String titoloFiltro = normalizza(titolo);
         String genereFiltro = normalizza(genere);
         String registaFiltro = normalizza(regista);
-        return films().stream().filter(film ->
+        return getFilms().stream().filter(film ->
                         (id == null || film.getId() == id)
                                 && (titoloFiltro.isEmpty() || normalizza(film.getTitolo()).contains(titoloFiltro))
                                 && (genereFiltro.isEmpty() || normalizza(film.getGenere()).contains(genereFiltro))
@@ -74,8 +74,8 @@ public class FilmService implements FilmServiceInterface {
         return cercaFilm(null, genere, null, null, null, null);
     }
 
-    private List<Film> films() {
-        List<Film> elenco = filmRepository.getFilmList();
+    private List<Film> getFilms() {
+        List<Film> elenco = filmRepository.getFilms();
         return elenco == null ? List.of() : elenco;
     }
 

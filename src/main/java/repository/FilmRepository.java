@@ -38,7 +38,7 @@ public class FilmRepository implements repositoryInterface {
     }
 
     // METODI GET
-    public LinkedList<Film> getFilmList() {
+    public LinkedList<Film> getFilms() {
         return filmList;
     }
 

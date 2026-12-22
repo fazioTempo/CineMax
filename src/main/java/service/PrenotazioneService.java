@@ -11,8 +11,8 @@ public class PrenotazioneService implements PrenotazioneServiceInterface {
 
     private final PrenotazioneRepository prenotazioneRepository;
 
-    public PrenotazioneService(PrenotazioneRepository prenotazioneRepository) {
-        this.prenotazioneRepository = Objects.requireNonNull(prenotazioneRepository);
+    public PrenotazioneService(String repositoryPath) {
+        this.prenotazioneRepository = new PrenotazioneRepository(Objects.requireNonNull(repositoryPath));
     }
 
     public Prenotazione visualizzaPrenotazione(int id) {

@@ -16,19 +16,15 @@ public class Cinema {
     private LinkedList<Proiezione> proiezioni;
     private LinkedList<Utente> utenti;
     //METODI
-    public Cinema(String nome, int numPosti )
+    public Cinema(String nome, int numPosti ,LinkedList<Film> films, LinkedList<Prenotazione> prenotazioni, LinkedList<Proiezione> proiezioni, LinkedList<Utente> utenti)
     {
         this.nome=nome;
         this.numPosti=numPosti;
-        FilmRepository filmR1 = new FilmRepository("src/main/resources/assets/film.json");
-        PrenotazioneRepository prenotazioneR1 = new PrenotazioneRepository("src/main/resources/assets/prenotazioni.json");
-        ProiezioneRepository proiezioneR1 = new ProiezioneRepository("src/main/resources/assets/proiezioni.json");
-        UtenteRepository utenteR1 = new UtenteRepository("src/main/resources/assets/utenti.json");
 
-        this.films = filmR1.getFilmList();
-        this.prenotazioni = prenotazioneR1.getPrenotazioniList();
-        this.proiezioni = proiezioneR1.getProiezioniList();
-        this.utenti = utenteR1.getUtentiList();
+        this.films = films;
+        this.prenotazioni = prenotazioni;
+        this.proiezioni = proiezioni;
+        this.utenti = utenti;
 
     }
     //METODI ToString

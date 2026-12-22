@@ -19,14 +19,14 @@ public class ProiezioneService implements ProiezioneServiceInterface {
     private final FilmRepository filmRepository;
 
     /** Costruttore utile per le ricerche che non richiedono i dati dei film. */
-    public ProiezioneService(ProiezioneRepository proiezioneRepository) {
-        this(proiezioneRepository, null);
+    public ProiezioneService(String proiezioniPath) {
+        this(proiezioniPath, null);
     }
 
     /** Il repository dei film serve per filtrare le proiezioni per titolo o genere. */
-    public ProiezioneService(ProiezioneRepository proiezioneRepository, FilmRepository filmRepository) {
-        this.proiezioneRepository = Objects.requireNonNull(proiezioneRepository);
-        this.filmRepository = filmRepository;
+    public ProiezioneService(String proiezioniPath, String filmPath) {
+        this.proiezioneRepository = new ProiezioneRepository(Objects.requireNonNull(proiezioniPath));
+        this.filmRepository = filmPath == null ? null : new FilmRepository(filmPath);
     }
 
     /** Cerca tutte le proiezioni di un film, ordinate per data e ora. */
@@ -80,8 +80,8 @@ public class ProiezioneService implements ProiezioneServiceInterface {
     }
 
     public Film visualizzaFilm(int idFilm) {
-        if (filmRepository == null || filmRepository.getFilmList() == null) return null;
-        return filmRepository.getFilmList().stream().filter(f -> f.getId() == idFilm).findFirst().orElse(null);
+        if (filmRepository == null || filmRepository.getFilms() == null) return null;
+        return filmRepository.getFilms().stream().filter(f -> f.getId() == idFilm).findFirst().orElse(null);
     }
 
     /**
@@ -98,8 +98,8 @@ public class ProiezioneService implements ProiezioneServiceInterface {
 
         String titoloFiltro = normalizza(titolo);
         String genereFiltro = normalizza(genere);
-        List<Film> films = filmRepository == null || filmRepository.getFilmList() == null
-                ? List.of() : filmRepository.getFilmList();
+        List<Film> films = filmRepository == null || filmRepository.getFilms() == null
+                ? List.of() : filmRepository.getFilms();
 
         return proiezioni().stream().filter(p -> {
                     if (p.getDataOra() == null
