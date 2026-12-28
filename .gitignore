@@ -28,3 +28,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+# Credenziali iniziali locali, da rimuovere dopo la configurazione
+/src/main/resources/assets/password_iniziali.txt

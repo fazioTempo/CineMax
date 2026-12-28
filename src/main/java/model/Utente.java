@@ -19,8 +19,6 @@ public abstract class Utente {
     protected String nome;
     protected String cognome;
     protected String username;
-    protected String password;
-
     protected String dataDiNascita;
 
     @JsonProperty("domicilio")
@@ -31,15 +29,10 @@ public abstract class Utente {
 
     public Utente(){};
 
-    public Utente(int id, String username, String password, String type) {
+    public Utente(int id, String username, String type) {
         this.id = id;
         this.username = username;
-        this.password = password;
         this.type = type;
-    }
-
-    public boolean login(String username, String password) {
-        return this.username.equals(username) && this.password.equals(password);
     }
 
     public void logout() {
@@ -86,15 +79,6 @@ public abstract class Utente {
     public void setUsername(String username) {
         this.username = username;
     }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
 
     public String getDataDiNascita() {
         return dataDiNascita;

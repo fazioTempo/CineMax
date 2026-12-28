@@ -1,5 +1,5 @@
 import model.*;
-import repository.FilmRepository;
+import service.PasswordService;
 import service.FilmService;
 import service.PrenotazioneService;
 import service.ProiezioneService;
@@ -9,7 +9,7 @@ import service.interfaces.PasswordServiceInterface;
 import service.interfaces.PrenotazioneServiceInterface;
 import service.interfaces.ProiezioneServiceInterface;
 
-import java.util.LinkedList;
+import java.io.IOException;
 import java.util.List;
 
 public class Controller {
@@ -18,6 +18,7 @@ public class Controller {
     PrenotazioneServiceInterface prenotazioneService;
     private  PasswordServiceInterface passwordService;
     UtenteService utenteService;
+    private Utente utenteCorrente;
 
 
     public Controller(String assetsPath) {
@@ -25,8 +26,35 @@ public class Controller {
         proiezioneService = new ProiezioneService(
                 assetsPath + "proiezioni.json", assetsPath + "film.json");
         prenotazioneService = new PrenotazioneService(assetsPath + "prenotazioni.json");
-//        passwordService = new PasswordService();
-        utenteService = new UtenteService(assetsPath + "utenti.json");
+        passwordService = new PasswordService();
+        utenteService = new UtenteService(assetsPath + "utenti.json",
+                assetsPath + "password.json", passwordService);
+    }
+
+    /** Esegue il login e conserva l'utente autenticato per la sessione corrente. */
+    public boolean login(String username, char[] password) throws IOException {
+        utenteCorrente = utenteService.autentica(username, password);
+        return utenteCorrente != null;
+    }
+
+    public void logout() {
+        utenteCorrente = null;
+    }
+
+    public Utente getUtenteCorrente() {
+        return utenteCorrente;
+    }
+
+    /** Provisiona la password iniziale di un account senza hash già registrato. */
+    public void impostaPasswordIniziale(int idUtente, char[] password) throws IOException {
+        utenteService.impostaPasswordIniziale(idUtente, password);
+    }
+
+    /** Cambia la password dell'utente attualmente autenticato. */
+    public boolean cambiaPassword(char[] passwordCorrente, char[] nuovaPassword) throws IOException {
+        if (utenteCorrente == null) return false;
+        return utenteService.cambiaPassword(
+                utenteCorrente.getUsername(), passwordCorrente, nuovaPassword);
     }
 
     //METODI CREATE
