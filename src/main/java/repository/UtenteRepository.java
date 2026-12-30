@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 
 public class UtenteRepository implements repositoryInterface {
 
@@ -62,12 +63,21 @@ public class UtenteRepository implements repositoryInterface {
         objMapper.writeValue(f1, utentiList);
     }
 
-    public void add(Utente utente) {
+    public void add(Utente utente) throws IOException {
+        if (utente == null || utente.getUsername() == null || utente.getUsername().isBlank()) {
+            throw new IllegalArgumentException("Username obbligatorio");
+        }
+        String username = utente.getUsername().trim().toLowerCase(Locale.ROOT);
+        boolean duplicato = utentiList.stream().anyMatch(esistente ->
+                esistente.getUsername() != null
+                        && esistente.getUsername().trim().toLowerCase(Locale.ROOT).equals(username));
+        if (duplicato) throw new IllegalArgumentException("Username già utilizzato");
         utentiList.add(utente);
         try {
             update();
         } catch (IOException e) {
-            e.printStackTrace();
+            utentiList.remove(utente);
+            throw e;
         }
     }
 

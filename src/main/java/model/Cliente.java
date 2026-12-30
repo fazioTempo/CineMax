@@ -14,10 +14,6 @@ public class Cliente extends Utente {
         return null;
     }
 
-    public String registrazione(Object datiReg) {
-        return "OK";
-    }
-
     public int prenota() {
         return 0;
     }

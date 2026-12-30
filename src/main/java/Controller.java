@@ -13,10 +13,10 @@ import java.io.IOException;
 import java.util.List;
 
 public class Controller {
-    private  FilmServiceInterface filmService;
-    private  ProiezioneServiceInterface proiezioneService;
+    private FilmServiceInterface filmService;
+    private ProiezioneServiceInterface proiezioneService;
     PrenotazioneServiceInterface prenotazioneService;
-    private  PasswordServiceInterface passwordService;
+    private PasswordServiceInterface passwordService;
     UtenteService utenteService;
     private Utente utenteCorrente;
 
@@ -35,6 +35,14 @@ public class Controller {
     public boolean login(String username, char[] password) throws IOException {
         utenteCorrente = utenteService.autentica(username, password);
         return utenteCorrente != null;
+    }
+
+    /** Registra un nuovo account cliente e salva la password come hash Argon2id. */
+    public Cliente registraCliente(String nome, String cognome, String username,
+                                   String dataDiNascita, String domicilio,
+                                   char[] password) throws IOException {
+        return utenteService.registraCliente(nome, cognome, username,
+                dataDiNascita, domicilio, password);
     }
 
     public void logout() {

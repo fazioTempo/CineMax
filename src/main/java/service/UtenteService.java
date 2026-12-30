@@ -1,6 +1,7 @@
 package service;
 
 import model.Utente;
+import model.Cliente;
 import repository.PasswordRepository;
 import repository.UtenteRepository;
 import service.interfaces.PasswordServiceInterface;
@@ -8,6 +9,7 @@ import service.interfaces.PasswordServiceInterface;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 public class UtenteService {
@@ -32,6 +34,42 @@ public class UtenteService {
         return elenco == null ? List.of() : elenco;
     }
 
+    /** Registra un cliente, rifiutando username già presenti senza distinzione tra maiuscole e minuscole. */
+    public synchronized Cliente registraCliente(String nome, String cognome, String username,
+                                                String dataDiNascita, String domicilio,
+                                                char[] password) throws IOException {
+        if (nome == null || nome.isBlank() || cognome == null || cognome.isBlank()) {
+            throw new IllegalArgumentException("Nome e cognome sono obbligatori");
+        }
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username obbligatorio");
+        }
+        String usernamePulito = username.trim();
+        String chiave = usernamePulito.toLowerCase(Locale.ROOT);
+        boolean esistente = getUtenti().stream().anyMatch(u -> u.getUsername() != null
+                && u.getUsername().trim().toLowerCase(Locale.ROOT).equals(chiave));
+        if (esistente) throw new IllegalArgumentException("Username già utilizzato");
+
+        Cliente cliente = new Cliente();
+        cliente.setId(getUtenti().stream().mapToInt(Utente::getId).max().orElse(-1) + 1);
+        cliente.setNome(nome.trim());
+        cliente.setCognome(cognome.trim());
+        cliente.setUsername(usernamePulito);
+        cliente.setDataDiNascita(dataDiNascita == null ? "" : dataDiNascita.trim());
+        cliente.setLuogoDelDomicilio(domicilio == null ? "" : domicilio.trim());
+        cliente.setType("cliente");
+
+        String hash = passwordService.hashPassword(password);
+        utenteRepository.add(cliente);
+        try {
+            passwordRepository.salvaHashPassword(cliente.getId(), hash);
+        } catch (IOException | RuntimeException e) {
+            utenteRepository.remove(cliente.getId());
+            throw e;
+        }
+        return cliente;
+    }
+
     /** Autentica l'utente usando esclusivamente l'hash Argon2id associato al suo ID. */
     public Utente autentica(String username, char[] password) throws IOException {
         if (username == null || username.isBlank() || password == null || password.length == 0) {
@@ -39,7 +77,8 @@ public class UtenteService {
         }
 
         Utente utente = getUtenti().stream()
-                .filter(u -> username.equals(u.getUsername()))
+                .filter(u -> u.getUsername() != null
+                        && username.trim().equalsIgnoreCase(u.getUsername().trim()))
                 .findFirst()
                 .orElse(null);
         if (utente == null) return null;
