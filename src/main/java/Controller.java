@@ -65,6 +65,8 @@ public class Controller {
                 utenteCorrente.getUsername(), passwordCorrente, nuovaPassword);
     }
 
+    //METODO PER VEDERE LE OPZIONI A SECODA DEL RUOLO (da fare)
+
     //METODI CREATE
     public Cinema createCinema(String nome, int numPosti) {
         List<Film> films = filmService.getFilms();
